@@ -9,7 +9,7 @@ import { createAuthMiddleware } from './auth/middleware';
 import { createPendingLogin, removePendingLoginByWs } from './auth/pendingLogins';
 import { hashToken } from './auth/tokens';
 import { getDb, initDatabase } from './db';
-import { MAX_BUNDLE_SIZE } from './media/mediaStore';
+import { MAX_BUNDLE_SIZE, QUESTIONS_DIR } from './media/mediaStore';
 import { resolveGuestSession } from './room';
 import { createRoom, destroyRoom, findRoomByHostId, getRoom, setDbAdapter } from './roomManager';
 import authRoutes from './routes/auth';
@@ -393,7 +393,7 @@ app.get(
 );
 
 // ── Question media (images) ─────────────────────────────────
-app.use('/media/*', serveStatic({ root: '../../questions/' }));
+app.use('/media/*', serveStatic({ root: QUESTIONS_DIR }));
 
 // ── Admin dashboard ──────────────────────────────────────────
 app.get('/admin', (c) => c.redirect('/admin/'));
@@ -473,7 +473,7 @@ if (mobileDevPort) {
 }
 
 // ── Initialize database and start server ──────────────────────
-const db = await initDatabase();
+const db = await initDatabase(process.env.DB_PATH);
 setDbAdapter(db);
 
 // Clean up expired invitation tokens periodically (every hour)
@@ -490,6 +490,7 @@ setInterval(
 
 export default {
   port,
+  hostname: process.env.HOST,
   fetch: app.fetch,
   websocket,
   // Allow question-set bundles up to the handler's ceiling (default is 128 MB,

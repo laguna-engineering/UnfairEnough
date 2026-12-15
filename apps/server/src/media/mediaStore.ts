@@ -2,8 +2,8 @@ import { mkdir } from 'node:fs/promises';
 import { dirname, extname, resolve } from 'node:path';
 import type { MediaType } from '@unfairenough/db';
 
-/** Root directory for question media (relative to server CWD apps/server/) */
-export const QUESTIONS_DIR = resolve('../../questions');
+/** Root directory for question media. The default is relative to the server CWD apps/server/. */
+export const QUESTIONS_DIR = resolve(process.env.QUESTIONS_DIR ?? '../../questions');
 
 /**
  * Per-media-type acceptance rules. Adding a new media type is a single entry
