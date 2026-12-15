@@ -11,6 +11,8 @@ cd "$(dirname "$0")/.."
 host=${DEPLOY_HOST:-hetzner}
 web_dir=/srv/unfairenough-web
 server_url=${SERVER_URL:-https://unfairenough.emmebi.work}
+# Overrides DEFAULT_LANG in the root .env.
+export DEFAULT_LANG=en
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 
