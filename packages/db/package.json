@@ -8,6 +8,6 @@
     "build": "echo 'No build needed - TypeScript source consumed directly'"
   },
   "dependencies": {
-    "yaml": "^2.7.0"
+    "yaml": "^2.8.3"
   }
 }

@@ -11,7 +11,7 @@
     "migrate-data": "bun src/scripts/migrate-data.ts"
   },
   "dependencies": {
-    "hono": "^4.7.0",
+    "hono": "^4.13.27",
     "fflate": "^0.8.2",
     "@unfairenough/db": "*",
     "@unfairenough/ws-protocol": "*"
